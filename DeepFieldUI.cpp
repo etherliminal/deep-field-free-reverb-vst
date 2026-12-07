@@ -1117,7 +1117,12 @@ protected:
             fLastClick = now;
             fLastClickId = id;
 
-            if (dbl || (ev.mod & kModifierControl))
+#ifdef DISTRHO_OS_MAC
+            const uint resetMods = kModifierControl | kModifierSuper; // Mac users expect Cmd+click
+#else
+            const uint resetMods = kModifierControl;
+#endif
+            if (dbl || (ev.mod & resetMods))
             {
                 setWithGesture(param, kParamDefaults[param]); // reset to default
                 fLastClickId = -1;

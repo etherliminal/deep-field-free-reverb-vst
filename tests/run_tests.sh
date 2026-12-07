@@ -5,5 +5,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 out="${1:-$here/out}"
 mkdir -p "$out"
-g++ -std=c++17 -O2 -march=x86-64-v2 -ffast-math -fno-finite-math-only -Wall -Wextra -o "$out/engine_test" "$here/engine_test.cpp"
+arch=""
+case "$(uname -m)" in x86_64|amd64) arch="-march=x86-64-v2" ;; esac
+${CXX:-g++} -std=c++17 -O2 $arch -ffast-math -fno-finite-math-only -Wall -Wextra -o "$out/engine_test" "$here/engine_test.cpp"
 "$out/engine_test" "$out" "${2:-}"

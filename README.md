@@ -1,17 +1,24 @@
-# Deep Field — free deep space reverb (VST3 / CLAP)
+# Deep Field — free deep space reverb (VST3 / AU / CLAP / LV2)
 
 ![Deep Field](docs/deep-field.png)
 
 Deep Field is a free reverb by EtherLiminal for vast, slowly moving ambient spaces: tails from 1.5 seconds to two
-minutes, a slow bloom, an octave shimmer that stays on clean octaves, twinkling "star glints" and a freeze. It is a
-VST3 and CLAP plugin for 64-bit Windows, developed and tested in FL Studio, and cross-compiled from Linux or WSL with
-MinGW and [DPF](https://github.com/DISTRHO/DPF) (the `dpf` submodule). There is no Mac version.
+minutes, a slow bloom, an octave shimmer that stays on clean octaves, twinkling "star glints" and a freeze. It is
+built with [DPF](https://github.com/DISTRHO/DPF) (the `dpf` submodule) for:
+- **Windows** (64-bit): VST3. Developed and tested in FL Studio; cross-compiled from Linux or WSL with MinGW.
+- **macOS** 10.15 or later, Apple Silicon and Intel in one build: VST3, Audio Unit and CLAP.
+- **Linux** (x86_64): VST3, CLAP and LV2.
 
-**[Download the latest version for Windows (VST3)](https://github.com/etherliminal/deep-field-free-reverb-vst/releases/latest)**:
-unzip it and follow the README inside.
+The Mac and Linux versions are new: GitHub builds and checks them automatically (see [Build](#build)), but they
+have not been tried in a DAW yet. The Mac version is not signed by Apple, so macOS blocks it until you allow it (the
+README in the download explains how).
 
-Version 1.3.0 (1.3.0: much stronger Movement and Bloom, an ADSR envelope for the twinkle glints, no stars touching
-the lettering; 1.2.1: moving Bloom while sound plays no longer bends the pitch).
+**[Download the latest version](https://github.com/etherliminal/deep-field-free-reverb-vst/releases/latest)**:
+pick the zip for your system, unzip it and follow the README inside.
+
+Version 1.3.1 (1.3.1: first macOS and Linux versions, no sound changes; 1.3.0: much stronger Movement and Bloom, an
+ADSR envelope for the twinkle glints, no stars touching the lettering; 1.2.1: moving Bloom while sound plays no
+longer bends the pitch).
 
 | Control | Range | What it does |
 |---|---|---|
@@ -29,7 +36,8 @@ the lettering; 1.2.1: moving Bloom while sound plays no longer bends the pitch).
 | Twinkle Attack / Decay / Sustain / Release | 1 ms – 2 s / 10 ms – 4 s / 0 – 100 % / 10 ms – 6 s | Each glint's envelope (times log; each glint varies them ±25 % and holds its sustain 30–120 ms). Loudness is normalised for the envelope's length (exponent 0.45), so the knobs shape the glints rather than the layer's level. Glints read up to 8 s of tail; very long envelopes on high glints are squeezed to fit. |
 | Freeze | on / off | Holds the tail indefinitely (T60 glides to an hour, all bands flat); the input line is closed at its write end, and shimmer and twinkle sends are muted. Sound already in the line still blooms in. |
 
-The output is 100 % wet. Use FL's per-slot Mix knob on an insert, or put it on a send track.
+The output is 100 % wet. Use your DAW's mix control on an insert (in FL Studio, the per-slot Mix knob), or put it
+on a send track.
 
 Parameters 0–3 (Depth, Movement, Shimmer, Twinkle) keep their v1.0/1.1 indexes, so older FL projects reload with the
 same knob values; new parameters only ever go on the end (12–15: the twinkle envelope) and start at their defaults.
@@ -41,22 +49,45 @@ band after a few generations and stay stable.
 
 ## Build
 
-On Linux or WSL, with MinGW-w64 for the Windows build (Debian/Ubuntu: `sudo apt install make g++-mingw-w64-x86-64`)
-and a native g++ for the tests:
-
     git clone --recursive https://github.com/etherliminal/deep-field-free-reverb-vst.git
     cd deep-field-free-reverb-vst
-    make win                      # -> bin/DeepField.vst3, bin/DeepField.clap, bin/DeepField.exe (standalone)
+
+Cloned without `--recursive`? Run `git submodule update --init --recursive` to fetch DPF. Then, in that folder:
+
+| For | Build on | Command | Output in `bin/` |
+|---|---|---|---|
+| Windows | Linux or WSL, with MinGW-w64 (Debian/Ubuntu: `sudo apt install make g++-mingw-w64-x86-64-win32`) | `make win` | `DeepField.vst3`, `DeepField.clap`, `DeepField.exe` (standalone) |
+| Linux | Linux, with g++ and the X11 and OpenGL headers (Debian/Ubuntu: `sudo apt install make g++ pkg-config libgl-dev libx11-dev libxext-dev libxcursor-dev libxrandr-dev`) | `make` | `DeepField.vst3`, `DeepField.clap`, `DeepField.lv2` |
+| macOS | A Mac with Xcode or its command line tools (`xcode-select --install`) | `make macos-universal-10.15` | `DeepField.vst3`, `DeepField.component` (AU), `DeepField.clap`, each for Apple Silicon and Intel |
+
+Tests, with the native g++ or clang:
+
     tests/run_tests.sh [dir] [n]  # offline DSP tests (optionally only section n): levels, RT60, pitch purity,
                                   # shimmer and twinkle modes, freeze, stress, sample rates, automation, CPU, demo WAVs,
                                   # pitch while Bloom moves, 13 Movement depth, 14 Bloom swell timing, 15 twinkle ADSR
+    tests/load_test.py bin        # Linux and macOS: loads the built VST3 and CLAP the way a host does
+    tests/vst3_validate.sh bin/DeepField.vst3  # Linux and macOS: Steinberg's VST3 validator (the first run fetches
+                                               # the VST 3 SDK and builds the validator, which needs CMake)
 
-Cloned without `--recursive`? Run `git submodule update --init --recursive` to fetch DPF.
+The Windows build keeps its object files apart from native ones (`build-win/`, and `dpf/build-win/` for DPF's own
+library), so Windows and Linux builds can share a checkout. Both write to `bin/`, though, and a Linux build there
+replaces the Windows `DeepField.clap`: build one of them elsewhere with `DPF_TARGET_DIR`, e.g.
+`make DPF_TARGET_DIR=bin-linux`. `release/make_release.sh` refuses to package a binary built for another platform.
 
-To install, copy the whole `bin/DeepField.vst3` folder into `C:\Program Files\Common Files\VST3\`.
+GitHub builds all three on every push (`.github/workflows/build.yml`) and keeps each release zip as a download on
+the run's page (Actions tab):
+- Linux: built inside an Ubuntu 22.04 container, so it needs glibc 2.35 or later (the C++ runtime is linked in).
+  The zip is then checked on Ubuntu 24.04: load test and Steinberg's validator.
+- macOS: built on macOS 15 for Apple Silicon and Intel, and signed ad hoc only, not by Apple. The zip is checked on
+  an Apple Silicon and an Intel Mac: signatures, load test, Apple's `auval` on the Audio Unit, Steinberg's
+  validator and the DSP tests.
+- Windows: cross-compiled with MinGW on Ubuntu 24.04, as above. The zip is checked on Windows Server 2025: load test
+  and Steinberg's validator.
+
+To install on Windows, copy the whole `bin/DeepField.vst3` folder into `C:\Program Files\Common Files\VST3\`.
 `Install Deep Field.cmd` does that when it sits next to the `DeepField.vst3` folder, and asks for administrator
 rights. It works even while FL has the plugin loaded: it renames the in-use binary out of the way. Restart FL to pick
-up the new one.
+up the new one. The README in each release zip says where the plugins go on macOS and Linux.
 
 ## Files
 
@@ -64,7 +95,8 @@ up the new one.
   (Bloom) -> 16-line FDN with Hadamard + Givens rotations and 3-band decay -> Movement (formant EQ, then three bands
   with their own swells and pans). Shimmer is `SpectralShifter` (stereo phase
   vocoder, both channels in one complex FFT), Twinkle is the `Twinkle` class. No framework code.
-- `DeepFieldPlugin.hpp`: DPF wrapper, parameters (enums for the two modes, boolean Freeze).
+- `DeepFieldPlugin.hpp`: DPF wrapper, parameters (enums for the two modes, boolean Freeze). It flushes denormals
+  to zero while processing (SSE on x86, FPCR on 64-bit ARM).
 - `DeepFieldUI.cpp`: NanoVG UI (5 orbit knobs, shimmer mode buttons, the twinkle panel with the glint envelope's
   small knobs and curve, freeze, level aura).
 - `DeepFieldArt.hpp`: layout constants shared with the UI, and the procedural deep-field background
@@ -101,16 +133,20 @@ per-frame script. The dev UI then draws the real plugin face for every frame off
 
 ## Release package
 
-`release/make_release.sh [out-dir]` zips the Windows VST3 from `bin/` (run `make win` first) with the end-user
-`release/README.txt` (manual install instructions; there is no installer), `release/LICENSE.txt` (the MIT License
-with the experimental, use-at-your-own-risk warning) and `release/THIRD-PARTY-NOTICES.txt`. The text files get
-Windows line endings. The script reads the version from `d_version()` and refuses to run unless README.txt names the
-same version.
+`release/make_release.sh [out-dir] [windows|macos|linux]` zips the plugins in `bin/` for one platform (build them
+first; `DEEPFIELD_BIN_DIR` points it at another folder). Each zip holds a "Deep Field <version>" folder with the
+plugins, the end-user `release/README.txt` (manual install instructions; there is no installer),
+`release/LICENSE.txt` (the MIT License with the experimental, use-at-your-own-risk warning) and
+`release/THIRD-PARTY-NOTICES.txt`. The Windows zip has only the VST3, and Windows line endings in its text files.
+The script reads the version from `d_version()` and refuses to run unless README.txt names the same version.
+
+README.txt and THIRD-PARTY-NOTICES.txt are templates: lines between `@if windows`, `@if mac`, `@if linux` (or a list,
+such as `@if mac linux`) and `@endif` go only into those platforms' zips. Blocks can nest.
 
 THIRD-PARTY-NOTICES.txt holds the exact license texts of everything compiled into the binary. The runtime parts
 come from the static link, so check the linker map after toolchain changes. The map needs a relink of the
 `build-win` objects with the exact relative `-o` path, because the DLL image base is hashed from that path; that
-relink comes out byte-identical to `bin/` apart from three timestamps and the checksum. The binary contains:
+relink comes out byte-identical to `bin/` apart from three timestamps and the checksum. The Windows binary contains:
 - DPF (ISC);
 - Pugl (ISC);
 - NanoVG and fontstash (zlib);
@@ -119,6 +155,10 @@ relink comes out byte-identical to `bin/` apart from three timestamps and the ch
 - DPF's built-in DejaVu Sans (Bitstream Vera / Arev). It is linked in even though the UI never draws with it.
 - The MinGW-w64 runtime: public domain, ZPL 2.1, and Lucent for gdtoa, which `mingw_pformat`/`snprintf` pull in.
 - GCC's libstdc++/libgcc (GPL 3 with the Runtime Library Exception; listed for completeness).
+
+The Mac binaries have the same parts apart from the runtime (Apple's libc++, a system library), plus the CLAP
+headers (MIT). The Linux binaries add the CLAP and LV2 headers (MIT; ISC and public domain), DPF's X11 file dialog,
+libSOFD (MIT; compiled in, never opened by Deep Field), and the statically linked libstdc++/libgcc.
 
 Update the file if DPF's bundled code changes.
 
@@ -153,7 +193,8 @@ Deep Field's code is released under the [MIT License](LICENSE), © 2026 EtherLim
 provided as is and without warranty: use it at your own risk, and back up your projects.
 
 Third-party parts keep their own licenses: DPF and Pugl (ISC, in the `dpf` submodule), NanoVG and fontstash (zlib),
-stb (public domain / MIT), and the Montserrat font embedded in `Fonts.hpp` (SIL Open Font License 1.1).
-`release/THIRD-PARTY-NOTICES.txt` has the full license texts of everything compiled into the plugin.
+stb (public domain / MIT), the CLAP and LV2 headers (MIT; ISC), and the Montserrat font embedded in `Fonts.hpp`
+(SIL Open Font License 1.1). `release/THIRD-PARTY-NOTICES.txt` has the full license texts of everything compiled
+into the plugin.
 
-VST is a trademark of Steinberg Media Technologies GmbH.
+VST is a trademark of Steinberg Media Technologies GmbH. Mac and macOS are trademarks of Apple Inc.

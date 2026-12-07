@@ -1,6 +1,14 @@
-DEEP FIELD 1.3.0
+DEEP FIELD 1.3.1
 Deep space reverb by EtherLiminal
+@if windows
 Windows, 64-bit VST3
+@endif
+@if mac
+macOS (Apple Silicon and Intel): VST3, Audio Unit and CLAP
+@endif
+@if linux
+Linux, 64-bit (x86_64): VST3, CLAP and LV2
+@endif
 ===============================================================================
 
 EXPERIMENTAL SOFTWARE - USE AT YOUR OWN RISK
@@ -22,14 +30,37 @@ and a Freeze that holds the reverb tail for as long as you like.
 
 WHAT'S IN THE ZIP
 -----------------
+@if windows
   DeepField.vst3            The plugin. It is a folder: keep it in one piece.
+@endif
+@if mac
+  DeepField.vst3            The VST3 plugin.
+  DeepField.component       The Audio Unit (for Logic Pro and GarageBand).
+  DeepField.clap            The CLAP plugin.
+@endif
+@if linux
+  DeepField.vst3            The VST3 plugin. It is a folder: keep it in one
+                            piece.
+  DeepField.clap            The CLAP plugin.
+  DeepField.lv2             The LV2 plugin, also a folder.
+@endif
   README.txt                This file.
   LICENSE.txt               License and disclaimer.
   THIRD-PARTY-NOTICES.txt   Licenses of the open-source parts Deep Field uses.
+@if mac
+
+Each plugin is a bundle, which Finder shows as a single file. You only need
+the formats your DAW uses.
+@endif
+@if linux
+
+You only need the formats your DAW uses.
+@endif
 
 
 REQUIREMENTS
 ------------
+@if windows
   - Windows 10 or 11, 64-bit.
   - A 64-bit host that loads VST3 plugins, such as FL Studio, Ableton Live,
     Reaper, Cubase, Studio One or Bitwig Studio.
@@ -37,8 +68,30 @@ REQUIREMENTS
 
 Nothing else needs to be installed. Deep Field was developed and tested in
 FL Studio. Other VST3 hosts should work, but they have not been tested.
+@endif
+@if mac
+  - macOS 10.15 (Catalina) or newer, on an Apple Silicon or Intel Mac.
+  - A host that loads VST3, Audio Unit or CLAP plugins, such as Logic Pro,
+    GarageBand, Ableton Live, FL Studio, Reaper or Bitwig Studio.
+
+Nothing else needs to be installed. The Mac version is new: it is built and
+checked automatically, but it has not been tried in a DAW yet. If something
+goes wrong, please report it on the GitHub page above.
+@endif
+@if linux
+  - A 64-bit (x86_64) Linux with glibc 2.35 or newer, such as Ubuntu 22.04,
+    Debian 12, Fedora 36 or later, and most distributions from 2022 on.
+  - X11 or XWayland, and graphics drivers with OpenGL 2.0 or later.
+  - A host that loads VST3, CLAP or LV2 plugins, such as Bitwig Studio,
+    Reaper, Ardour, Carla or Qtractor.
+
+Nothing else needs to be installed. The Linux version is new: it is built
+and checked automatically, but it has not been tried in a DAW yet. If
+something goes wrong, please report it on the GitHub page above.
+@endif
 
 
+@if windows
 INSTALLATION (there is no installer: you copy one folder)
 ---------------------------------------------------------
 1. Close your DAW.
@@ -78,6 +131,102 @@ UNINSTALLING
 Close your DAW and delete this folder:
 C:\Program Files\Common Files\VST3\DeepField.vst3
 Deep Field installs nothing else: no other files and no registry entries.
+@endif
+@if mac
+INSTALLATION (there is no installer: you copy the plugins)
+----------------------------------------------------------
+1. Quit your DAW.
+
+2. Unzip the download (double-click it).
+
+3. Copy the plugins you want into these folders:
+
+       DeepField.vst3         ~/Library/Audio/Plug-Ins/VST3
+       DeepField.component    ~/Library/Audio/Plug-Ins/Components
+       DeepField.clap         ~/Library/Audio/Plug-Ins/CLAP
+
+   To open them in Finder, choose Go > Go to Folder..., type
+   ~/Library/Audio/Plug-Ins and press Return. If a folder does not exist
+   yet, create it.
+
+4. Allow the plugins to run. Deep Field is not signed by Apple, so macOS
+   blocks it until you allow it once. Open Terminal (in Applications >
+   Utilities), paste these lines and press Return:
+
+       xattr -dr com.apple.quarantine \
+         ~/Library/Audio/Plug-Ins/VST3/DeepField.vst3 \
+         ~/Library/Audio/Plug-Ins/Components/DeepField.component \
+         ~/Library/Audio/Plug-Ins/CLAP/DeepField.clap
+
+   This removes the "downloaded from the internet" mark from the plugins
+   and changes nothing else. If you skipped a format, Terminal reports that
+   it cannot find that file; that is fine.
+   Without Terminal: start your DAW, and when macOS says Deep Field cannot
+   be opened, go to System Settings > Privacy & Security, click Open Anyway
+   next to the message about Deep Field, then restart your DAW.
+
+5. Start your DAW and scan for new plugins.
+   - Logic Pro and GarageBand find the Audio Unit when they start. Deep
+     Field is listed under Audio Units > EtherLiminal.
+   - Most other DAWs scan for new plugins when they start, or have a
+     "rescan plugins" button in their settings.
+
+6. Load Deep Field into an effect (insert) slot on a mixer track.
+
+
+UPDATING
+--------
+Quit your DAW. Delete the old Deep Field plugins from the folders in step 3,
+copy in the new ones, then do step 4 again. Your projects keep their Deep
+Field settings.
+
+
+UNINSTALLING
+------------
+Quit your DAW and delete DeepField.vst3, DeepField.component and
+DeepField.clap from the folders in step 3. Deep Field installs nothing else.
+@endif
+@if linux
+INSTALLATION (there is no installer: you copy the plugins)
+----------------------------------------------------------
+1. Close your DAW.
+
+2. Unzip the download.
+
+3. Copy the plugins you want into these folders in your home folder:
+
+       DeepField.vst3    ~/.vst3
+       DeepField.clap    ~/.clap
+       DeepField.lv2     ~/.lv2
+
+   Copy the .vst3 and .lv2 folders as a whole. Create a folder if it does
+   not exist yet. In a terminal, from the unzipped folder:
+
+       mkdir -p ~/.vst3 ~/.clap ~/.lv2
+       cp -r DeepField.vst3 ~/.vst3/
+       cp DeepField.clap ~/.clap/
+       cp -r DeepField.lv2 ~/.lv2/
+
+   To install for all users, copy them into /usr/lib/vst3, /usr/lib/clap
+   and /usr/lib/lv2 instead (as root).
+
+4. Start your DAW and scan for new plugins. Deep Field is listed under
+   EtherLiminal.
+
+5. Load Deep Field into an effect (insert) slot on a mixer track.
+
+
+UPDATING
+--------
+Close your DAW. Delete the old Deep Field plugins from the folders in step
+3, then copy in the new ones. Your projects keep their Deep Field settings.
+
+
+UNINSTALLING
+------------
+Close your DAW and delete DeepField.vst3, DeepField.clap and DeepField.lv2
+from the folders in step 3. Deep Field installs nothing else.
+@endif
 
 
 HOW TO USE IT
@@ -86,9 +235,15 @@ Deep Field's output is 100% wet: you hear only the reverb. There are two ways
 to use it:
   - On a send (aux/return) track. Send your instruments to the track that
     holds Deep Field, then set the amount of reverb with that track's fader.
+@if windows mac
   - On an instrument's own track. Blend the reverb in with your DAW's
     dry/wet control. In FL Studio, that is the small Mix knob next to the
     effect slot.
+@endif
+@if linux
+  - On an instrument's own track. Blend the reverb in with your DAW's
+    dry/wet control.
+@endif
 
 The controls:
 
@@ -134,7 +289,12 @@ The controls:
 The mouse:
   - Drag a knob up or down. Hold Shift for fine adjustment.
   - Or turn the mouse wheel over a knob. Hold Shift for finer steps.
+@if windows linux
   - Double-click a knob, or Ctrl+click it, to reset it to its default.
+@endif
+@if mac
+  - Double-click a knob, or Cmd+click it, to reset it to its default.
+@endif
   - Click a button to choose it. Click FREEZE to switch it on or off.
 Your DAW can automate every control, and every control is saved with your
 project.
@@ -156,11 +316,17 @@ GOOD TO KNOW
     your monitoring volume at a safe level, especially on headphones.
   - Stereo in, stereo out. No added latency.
   - Tested at sample rates from 44.1 to 192 kHz.
+@if windows
   - Light on CPU: a few percent of one core on a modern PC.
+@endif
+@if mac linux
+  - Light on CPU: a few percent of one core on a modern computer.
+@endif
 
 
 TROUBLESHOOTING
 ---------------
+@if windows
   - Deep Field does not show up: check that the file shown in step 3 of the
     installation is in the right place, then rescan your plugins. Deep Field
     is 64-bit only, so 32-bit hosts cannot load it.
@@ -168,11 +334,28 @@ TROUBLESHOOTING
     loaded. Close the DAW and try again.
   - The plugin window is black or empty: update your graphics drivers. The
     interface needs OpenGL 2.0 or later.
+@endif
+@if mac
+  - macOS says Deep Field "cannot be opened", "is damaged" or "could not be
+    verified": do step 4 of the installation, then restart your DAW.
+  - Deep Field does not show up: check that the plugins are in the folders
+    shown in step 3, then rescan your plugins.
+  - Logic Pro does not list it: open Logic Pro > Settings > Plug-in Manager,
+    select Deep Field and click "Reset & Rescan Selection".
+@endif
+@if linux
+  - Deep Field does not show up: check that the plugins are in the folders
+    shown in step 3, then rescan your plugins. Deep Field is 64-bit (x86_64)
+    only.
+  - The plugin window is black, empty or does not open: the interface needs
+    X11 (XWayland works) and OpenGL 2.0 or later. Check your graphics
+    drivers.
+@endif
 
 
 CREDITS
 -------
-Deep Field by EtherLiminal. Version 1.3.0, December 2026.
+Deep Field by EtherLiminal. Version 1.3.1, December 2026.
 Built with DPF (DISTRHO Plugin Framework), Pugl and NanoVG. The interface
 font is Montserrat. See THIRD-PARTY-NOTICES.txt.
 

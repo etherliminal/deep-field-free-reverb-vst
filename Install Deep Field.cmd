@@ -35,7 +35,7 @@ if errorlevel 8 (
 )
 
 echo.
-echo   Deep Field 1.3.0 installed to:
+echo   Deep Field 1.3.1 installed to:
 echo   %VST3DIR%\DeepField.vst3
 echo.
 if defined INUSE echo   FL Studio still has the old version loaded. Save your project and restart FL Studio.

@@ -6,6 +6,8 @@
 #if defined(__SSE__) || defined(__x86_64__) || defined(_M_X64)
 #include <xmmintrin.h>
 #define DEEPFIELD_HAVE_SSE 1
+#elif defined(__aarch64__) || defined(__arm64__)
+#define DEEPFIELD_HAVE_ARM64_FPCR 1 // Apple Silicon and 64-bit ARM Linux
 #endif
 
 START_NAMESPACE_DISTRHO
@@ -86,8 +88,8 @@ protected:
         return "Deep space reverb: very long, slowly blooming, morphing tails with octave shimmer and twinkling star glints.";
     }
     const char* getMaker() const override { return "EtherLiminal"; }
-    const char* getLicense() const override { return "Copyright EtherLiminal"; }
-    uint32_t getVersion() const override { return d_version(1, 3, 0); }
+    const char* getLicense() const override { return "MIT"; }
+    uint32_t getVersion() const override { return d_version(1, 3, 1); }
     int64_t getUniqueId() const override { return d_cconst('D', 'p', 'F', 'd'); }
 
     void initAudioPort(bool input, uint32_t index, AudioPort& port) override
@@ -233,14 +235,20 @@ protected:
 
     void run(const float** inputs, float** outputs, uint32_t frames) override
     {
-#ifdef DEEPFIELD_HAVE_SSE
         // flush denormals to zero while we run (long tails decay into the denormal range)
+#ifdef DEEPFIELD_HAVE_SSE
         const unsigned int oldCsr = _mm_getcsr();
         _mm_setcsr(oldCsr | 0x8040);
+#elif defined(DEEPFIELD_HAVE_ARM64_FPCR)
+        uint64_t oldFpcr;
+        __asm__ __volatile__("mrs %0, fpcr" : "=r"(oldFpcr));
+        __asm__ __volatile__("msr fpcr, %0" : : "r"(oldFpcr | (uint64_t(1) << 24))); // FZ bit
 #endif
         fEngine.process(inputs[0], inputs[1], outputs[0], outputs[1], frames);
 #ifdef DEEPFIELD_HAVE_SSE
         _mm_setcsr(oldCsr);
+#elif defined(DEEPFIELD_HAVE_ARM64_FPCR)
+        __asm__ __volatile__("msr fpcr, %0" : : "r"(oldFpcr));
 #endif
     }
 

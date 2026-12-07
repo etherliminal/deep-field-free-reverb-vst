@@ -2,7 +2,8 @@
 # Deep Field — EtherLiminal deep space reverb
 #
 #   Windows (FL Studio) build from WSL/Linux:   make win
-#   Native build (needs X11/GL dev headers):    make
+#   Linux build (needs X11/GL dev headers):     make          (VST3, CLAP, LV2)
+#   macOS build, Intel + Apple Silicon:         make macos-universal-10.15   (VST3, CLAP, AU)
 #
 # Output goes to ./bin (VST3 bundle, CLAP, and a standalone .exe for testing on Windows).
 # DPF is the git submodule in ./dpf: clone with --recursive, or run
@@ -14,8 +15,15 @@ FILES_DSP = DeepFieldPlugin.cpp
 FILES_UI  = DeepFieldUI.cpp
 
 DPF_PATH       = dpf
-DPF_BUILD_DIR  = build$(if $(filter true,$(WINDOWS)),-win)
+DPF_BUILD_DIR  = build
 DPF_TARGET_DIR = bin
+
+# The Windows build keeps its objects apart from native ones (build-win/, and dpf/build-win/ for DPF's own library),
+# so Windows and Linux builds can share a checkout. Both write to bin/, though: see README.md.
+ifeq ($(WINDOWS),true)
+BUILD_DIR_SUFFIX = -win
+export BUILD_DIR_SUFFIX
+endif
 
 ifeq ($(wildcard $(DPF_PATH)/Makefile.plugins.mk),)
 $(error DPF is missing from ./$(DPF_PATH): run "git submodule update --init --recursive")
@@ -30,8 +38,20 @@ TARGETS = vst3 clap
 ifeq ($(WINDOWS),true)
 TARGETS += jack
 endif
+ifeq ($(MACOS),true)
+TARGETS += au
+endif
+ifeq ($(LINUX),true)
+TARGETS += lv2
+# carry the C++ runtime inside the plugin, so it doesn't depend on the host system's libstdc++ version
+LINK_FLAGS += -static-libgcc -static-libstdc++
+endif
 
 all: $(TARGETS)
+ifeq ($(LINUX),true)
+	@$(MAKE) -C $(DPF_PATH)/utils/lv2-ttl-generator
+	@$(DPF_PATH)/utils/generate-ttl.sh $(DPF_TARGET_DIR)
+endif
 
 win:
 	$(MAKE) CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ AR=x86_64-w64-mingw32-ar \

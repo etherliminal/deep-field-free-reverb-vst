@@ -12,10 +12,22 @@ its own component.
   4. stb_truetype and stb_image          Public domain / MIT License
   5. Montserrat (interface font)         SIL Open Font License 1.1
   6. DejaVu Sans (DPF's built-in font)   Bitstream Vera and Arev licenses
+@if windows
   7. MinGW-w64 runtime                   Zope Public License 2.1 and the
                                          Lucent (gdtoa) license
   8. GCC runtime libraries               GPL 3 with the GCC Runtime Library
                                          Exception (no notice required)
+@endif
+@if mac
+  7. CLAP (plugin format headers)        MIT License
+@endif
+@if linux
+  7. CLAP (plugin format headers)        MIT License
+  8. LV2 (plugin format headers)         ISC License / public domain
+  9. libSOFD (file dialog, part of DPF)  MIT License
+ 10. GCC runtime libraries               GPL 3 with the GCC Runtime Library
+                                         Exception (no notice required)
+@endif
 
 
 -------------------------------------------------------------------------------
@@ -318,6 +330,7 @@ from Tavmjong Bah. For further information, contact: tavmjong @ free
 . fr.
 
 
+@if windows
 -------------------------------------------------------------------------------
 7. MinGW-w64 runtime
    https://www.mingw-w64.org
@@ -393,8 +406,104 @@ ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
 
+@endif
+@if mac linux
 -------------------------------------------------------------------------------
+7. CLAP (plugin format headers)
+   https://github.com/free-audio/clap
+-------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2021 Alexandre BIQUE
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+@endif
+@if linux
+-------------------------------------------------------------------------------
+8. LV2 (plugin format headers)
+   https://lv2plug.in
+-------------------------------------------------------------------------------
+
+Copyright 2006-2012 Steve Harris, David Robillard.
+Copyright 2006-2011 Lars Luthman <lars.luthman@gmail.com>
+Copyright 2007-2016 David Robillard <http://drobilla.net>
+Copyright 2008-2011 Stefano D'Angelo <zanga.mail@gmail.com>
+Copyright 2010 Leonard Ritter <paniq@paniq.org>
+Copyright 2011 Gabriel M. Beddingfield <gabrbedd@gmail.com>
+Copyright 2012-2024 Filipe Coelho <falktx@falktx.com>
+Based on LADSPA, Copyright 2000-2002 Richard W.E. Furse,
+Paul Barton-Davis, Stefan Westerfeld.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THIS SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+The LV2 external UI and realtime memory pool extensions are in the public
+domain.
+
+
+-------------------------------------------------------------------------------
+9. libSOFD, Simple Open File Dialog for X11 (part of DPF; Deep Field's
+   interface does not open it)
+-------------------------------------------------------------------------------
+
+Copyright (C) 2014 Robin Gareus <robin@gareus.org>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+@endif
+@if windows linux
+-------------------------------------------------------------------------------
+@if windows
 8. GCC runtime libraries (libstdc++ and libgcc)
+@endif
+@if linux
+10. GCC runtime libraries (libstdc++ and libgcc)
+@endif
    https://gcc.gnu.org
 -------------------------------------------------------------------------------
 
@@ -403,3 +512,4 @@ licensed under the GNU General Public License version 3 with the GCC Runtime
 Library Exception, version 3.1. The exception lets programs compiled with GCC
 be distributed under terms of the distributor's choice and requires no
 notice. It is listed here for completeness.
+@endif
