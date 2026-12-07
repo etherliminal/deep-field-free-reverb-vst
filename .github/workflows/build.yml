@@ -21,7 +21,7 @@ jobs:
   linux:
     name: Linux build (VST3, CLAP, LV2)
     runs-on: ubuntu-24.04
-    # Built inside Ubuntu 22.04 (glibc 2.35), so the plugins run on Ubuntu 22.04, Debian 12, Fedora 36 and later.
+    # Built inside Ubuntu 22.04, so the plugins need only glibc 2.34: Ubuntu 22.04, Debian 12, Fedora 35, RHEL 9 or later.
     container: ubuntu:22.04
     timeout-minutes: 30
     steps:
@@ -42,9 +42,15 @@ jobs:
       - name: Check the binaries
         run: |
           for f in bin/DeepField.vst3/Contents/x86_64-linux/DeepField.so bin/DeepField.clap bin/DeepField.lv2/DeepField.so; do
+            newest=$(objdump -T "$f" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)
             echo "$f"
             echo "  needs: $(readelf -d "$f" | awk '/NEEDED/ {printf "%s ", $5}')"
-            echo "  newest glibc symbol version: $(objdump -T "$f" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+            echo "  newest glibc symbol version: $newest"
+            # release/README.txt promises glibc 2.34
+            if [ "$(printf '%s\n' "$newest" GLIBC_2.34 | sort -V | tail -1)" != GLIBC_2.34 ]; then
+              echo "::error::$f needs $newest, more than the glibc 2.34 that release/README.txt promises"
+              exit 1
+            fi
           done
           python3 tests/load_test.py bin
 

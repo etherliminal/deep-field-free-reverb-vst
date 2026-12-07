@@ -79,8 +79,9 @@ checked automatically, but it has not been tried in a DAW yet. If something
 goes wrong, please report it on the GitHub page above.
 @endif
 @if linux
-  - A 64-bit (x86_64) Linux with glibc 2.35 or newer, such as Ubuntu 22.04,
-    Debian 12, Fedora 36 or later, and most distributions from 2022 on.
+  - A 64-bit (x86_64) Linux with glibc 2.34 or newer: Ubuntu 22.04,
+    Debian 12, Fedora 35, RHEL 9 or later, and most other distributions
+    from 2022 on.
   - X11 or XWayland, and graphics drivers with OpenGL 2.0 or later.
   - A host that loads VST3, CLAP or LV2 plugins, such as Bitwig Studio,
     Reaper, Ardour, Carla or Qtractor.

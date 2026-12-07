@@ -76,7 +76,8 @@ replaces the Windows `DeepField.clap`: build one of them elsewhere with `DPF_TAR
 
 GitHub builds all three on every push (`.github/workflows/build.yml`) and keeps each release zip as a download on
 the run's page (Actions tab):
-- Linux: built inside an Ubuntu 22.04 container, so it needs glibc 2.35 or later (the C++ runtime is linked in).
+- Linux: built inside an Ubuntu 22.04 container. The plugins need glibc 2.34 or later (the build fails if a newer
+  glibc symbol creeps in), and they carry the C++ runtime.
   The zip is then checked on Ubuntu 24.04: load test and Steinberg's validator.
 - macOS: built on macOS 15 for Apple Silicon and Intel, and signed ad hoc only, not by Apple. The zip is checked on
   an Apple Silicon and an Intel Mac: signatures, load test, Apple's `auval` on the Audio Unit, Steinberg's
