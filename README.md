@@ -16,6 +16,9 @@ README in the download explains how).
 **[Download the latest version](https://github.com/etherliminal/deep-field-free-reverb-vst/releases/latest)**:
 pick the zip for your system, unzip it and follow the README inside.
 
+Follow EtherLiminal on [YouTube](https://www.youtube.com/@etherliminal) and
+[Spotify](https://open.spotify.com/artist/16GgH5ESvGMWz34Mm7M5hu).
+
 Version 1.3.1 (1.3.1: first macOS and Linux versions, no sound changes; 1.3.0: much stronger Movement and Bloom, an
 ADSR envelope for the twinkle glints, no stars touching the lettering; 1.2.1: moving Bloom while sound plays no
 longer bends the pitch).

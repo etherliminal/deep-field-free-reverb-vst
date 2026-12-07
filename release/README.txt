@@ -357,6 +357,9 @@ TROUBLESHOOTING
 CREDITS
 -------
 Deep Field by EtherLiminal. Version 1.3.1, December 2026.
+Follow EtherLiminal on YouTube: https://www.youtube.com/@etherliminal
+and Spotify: https://open.spotify.com/artist/16GgH5ESvGMWz34Mm7M5hu
+
 Built with DPF (DISTRHO Plugin Framework), Pugl and NanoVG. The interface
 font is Montserrat. See THIRD-PARTY-NOTICES.txt.
 
