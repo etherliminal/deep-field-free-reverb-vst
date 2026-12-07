@@ -574,7 +574,7 @@
         restore();
 
         // one line underneath, in the style of the plugin's own subtitle
-        const char* line = "VST3 PLUGIN FOR WINDOWS";
+        const char* line = "PLUGIN FOR WINDOWS · MAC · LINUX";
         const float y = (wy + wh + H) * 0.5f + 2.0f * s, spacing = 7.0f * s;
         textAlign(ALIGN_CENTER | ALIGN_MIDDLE);
         fontFaceId(fFontLight);

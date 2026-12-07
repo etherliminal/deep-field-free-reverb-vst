@@ -190,7 +190,8 @@ The images come from the real UI drawing code:
   so the rest of the sky is unchanged.
 - Since 1.3.0 the plugin does the same: before it first builds its sky it draws the face once just to note where the
   lettering sits (`ensureImages()`), with room for readouts that change length.
-- The store images and YouTube thumbnails were made with 1.2.1 and still show its Twinkle panel.
+- The cover and thumbnail were remade with 1.3.1, and the cover's caption names Windows, Mac and Linux. The YouTube
+  thumbnails were made with 1.2.1, like the demo video, and still show its Twinkle panel.
 
 ## License
 
