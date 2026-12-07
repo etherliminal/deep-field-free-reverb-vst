@@ -1018,27 +1018,35 @@ public:
         // ---- v1.2 additions (drawn after the v1.1 values so the tank itself is unchanged)
         cloudA.init(fs, rng, 0.029f, 0.083f);
         cloudB.init(fs, rng, 0.043f, 0.137f);
+        // Each of these LFOs takes two draws, the phase first. They used to be the two arguments of one init() call,
+        // and C++ leaves the order of function arguments open: GCC (the Windows and Linux builds) drew the phase
+        // first, clang (macOS) the rate, so the Mac got different LFOs and more pitch smear at high Movement. Drawing
+        // them in GCC's order keeps the Windows and Linux sound bit-identical and gives the Mac the same LFOs.
+        auto lfoInit = [&rng](SlowLfo& lfo, float hzBase, float hzSpan) {
+            const float phase = kTau * rng.uniform();
+            lfo.init(hzBase + hzSpan * rng.uniform(), phase);
+        };
         for (int k = 0; k < kCh / 2; ++k)
         {
             // pairs whose indices differ in several bits, so a rotation never just undoes a Hadamard butterfly
             rotPairs[k][0] = k;
             rotPairs[k][1] = kCh - 1 - k;
-            rotLfo[k][0].init(0.013f + 0.045f * rng.uniform(), kTau * rng.uniform());
-            rotLfo[k][1].init(0.031f + 0.080f * rng.uniform(), kTau * rng.uniform());
+            lfoInit(rotLfo[k][0], 0.013f, 0.045f);
+            lfoInit(rotLfo[k][1], 0.031f, 0.080f);
         }
         for (int c = 0; c < 2; ++c)
             for (int j = 0; j < 4; ++j)
-                morphLfo[c][j].init((j & 1) ? 0.05f + 0.08f * rng.uniform() : 0.022f + 0.038f * rng.uniform(), kTau * rng.uniform());
-        breathLfo.init(0.017f + 0.012f * rng.uniform(), kTau * rng.uniform());
+                lfoInit(morphLfo[c][j], (j & 1) ? 0.05f : 0.022f, (j & 1) ? 0.08f : 0.038f);
+        lfoInit(breathLfo, 0.017f, 0.012f);
 
         // ---- v1.3 additions (drawn after everything above, so the tank and the clouds are unchanged)
         for (int c = 0; c < 2; ++c)
             for (int j = 0; j < 2; ++j)
-                morphLfo3[c][j].init(j ? 0.06f + 0.09f * rng.uniform() : 0.03f + 0.04f * rng.uniform(), kTau * rng.uniform());
+                lfoInit(morphLfo3[c][j], j ? 0.06f : 0.03f, j ? 0.09f : 0.04f);
         for (int k = 0; k < 3; ++k)
         {
-            waveLfo[k][0].init(0.06f + 0.05f * rng.uniform(), kTau * rng.uniform());   // swell and ebb
-            waveLfo[k][1].init(0.045f + 0.045f * rng.uniform(), kTau * rng.uniform()); // wander across the stereo field
+            lfoInit(waveLfo[k][0], 0.06f, 0.05f);   // swell and ebb
+            lfoInit(waveLfo[k][1], 0.045f, 0.045f); // wander across the stereo field
         }
         for (int c = 0; c < 2; ++c)
         {
