@@ -7,6 +7,9 @@ minutes, a slow bloom, an octave shimmer that stays on clean octaves, twinkling 
 VST3 and CLAP plugin for 64-bit Windows, developed and tested in FL Studio, and cross-compiled from Linux or WSL with
 MinGW and [DPF](https://github.com/DISTRHO/DPF) (the `dpf` submodule). There is no Mac version.
 
+**[Download the latest version for Windows (VST3)](https://github.com/etherliminal/deep-field-free-reverb-vst/releases/latest)**:
+unzip it and follow the README inside.
+
 Version 1.3.0 (1.3.0: much stronger Movement and Bloom, an ADSR envelope for the twinkle glints, no stars touching
 the lettering; 1.2.1: moving Bloom while sound plays no longer bends the pitch).
 
