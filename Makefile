@@ -53,6 +53,16 @@ ifeq ($(LINUX),true)
 	@$(DPF_PATH)/utils/generate-ttl.sh $(DPF_TARGET_DIR)
 endif
 
+ifeq ($(MACOS),true)
+# Info.plist of the Mac VST3 and CLAP bundles. DPF's generic one says studio.kx.distrho.DeepField, version 1.0; these
+# explicit rules take precedence over its pattern rule. (DPF writes the Audio Unit's itself, from the plugin's info.)
+DEEPFIELD_VERSION := $(shell sed -n 's/.*d_version(\([0-9]*\), \([0-9]*\), \([0-9]*\)).*/\1.\2.\3/p' DeepFieldPlugin.hpp)
+$(TARGET_DIR)/$(NAME).vst3/Contents/Info.plist $(TARGET_DIR)/$(NAME).clap/Contents/Info.plist: macos/Info.plist DeepFieldPlugin.hpp
+	-@mkdir -p $(dir $@)
+	$(SILENT)sed -e "s/@NAME@/$(NAME)/" -e "s/@VERSION@/$(DEEPFIELD_VERSION)/" \
+	    -e "s/@FORMAT@/$(subst .,,$(suffix $(patsubst %/Contents/Info.plist,%,$@)))/" $< > $@
+endif
+
 win:
 	$(MAKE) CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ AR=x86_64-w64-mingw32-ar \
 	        WINDRES=x86_64-w64-mingw32-windres WINDOWS=true NOOPT=false all

@@ -103,6 +103,7 @@ up the new one. The README in each release zip says where the plugins go on macO
 - `DeepFieldArt.hpp`: layout constants shared with the UI, and the procedural deep-field background
   (`tests/art_preview.cpp` renders it to an image).
 - `Fonts.hpp`: Montserrat (OFL), embedded.
+- `macos/Info.plist`: the template for the Mac VST3 and CLAP bundles' Info.plist (identifier and version).
 - `dpf/`: DPF, as a git submodule pinned to the commit Deep Field is built and tested with.
 
 ## Changing what a control does
