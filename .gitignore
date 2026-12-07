@@ -1,0 +1,10 @@
+# Build output: make win (bin, build-win), the Linux dev build (bin-linux, build-linux),
+# the self-test build (bin-selftest, build-win-selftest)
+/bin/
+/bin-*/
+/build/
+/build-*/
+
+# Release zips and test output
+/release/dist/
+/tests/out/

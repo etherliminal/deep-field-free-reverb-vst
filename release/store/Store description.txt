@@ -1,0 +1,49 @@
+DEEP FIELD - STORE PAGE TEXT
+
+Store description.html has the same description with its formatting: open it in your browser, press Ctrl+A, copy, and paste it into the description box.
+
+
+NAME
+Deep Field - Deep Space Reverb (VST3, Windows)
+
+
+SUMMARY (one line)
+A deep space reverb for ambient music: tails up to two minutes, a slow bloom, shimmer, star glints and freeze.
+
+
+DESCRIPTION
+
+Deep Field is a reverb for vast, slowly moving ambient spaces. Its tails last from a second and a half to two full minutes. They can swell in slowly and keep drifting as they fade, so a single note feels like light arriving from very far away.
+
+The controls
+- Depth: decay time, from 1.5 seconds to 2 minutes. The deeper you go, the farther away it sounds.
+- Bloom: the reverb swells in slowly after a pre-delay of up to 300 ms, so the sound seems to arrive from a distance.
+- Movement: the tail slowly morphs and drifts as it fades, without detuning.
+- Shimmer: an octave halo in the tail. Choose octave up, octave down, or up plus a sub octave.
+- Twinkle: star glints. Short, pitched sparkles are picked out of the tail and scattered across the stereo field. Tune them to octaves, fifths, fourths or major thirds, and give them their own echoes and tone.
+- Freeze: holds the tail for as long as you like and keeps new sound out of it, so you can play over a frozen pad.
+
+Details
+- VST3 plugin for Windows 10 and 11, 64-bit. There is no Mac version.
+- Stereo in and out, no added latency, light on CPU.
+- The output is 100% wet: put it on a send track, or blend it in with your DAW's dry/wet control.
+- Every control can be automated and is saved with your project.
+- Developed and tested in FL Studio. Other VST3 hosts should work, but they have not been tested.
+- No installer: you copy one folder into your VST3 folder. Step-by-step instructions are included.
+
+What you get
+A zip file with Deep Field 1.2.1, a README with installation and usage instructions, and the license.
+
+Experimental software
+Deep Field is experimental and is provided as is, without any warranty. Use it at your own risk: EtherLiminal is not responsible for any damage to your files or system. Back up your projects before you use it, and read the license included in the download.
+
+
+EXTRA DETAILS (optional, if the store has a details box)
+Format: VST3, 64-bit
+System: Windows 10 and 11
+Version: 1.2.1
+Tested in: FL Studio
+
+
+TAGS
+reverb, vst3, ambient, shimmer reverb, fl studio
